@@ -1,0 +1,19 @@
+{
+  "name": "ha-peak-offpeak-card",
+  "version": "1.0.0",
+  "description": "Lovelace cards for Home Assistant for Peak / Off-peak (HP/HC) electricity plans: current period and countdown, profitability against a Base plan and consumption optimization.",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "build": "node scripts/build.mjs",
+    "check": "node scripts/build.mjs && node --check dist/peak-offpeak-card.js",
+    "test": "node --test test/*.test.mjs",
+    "screenshots": "node scripts/screenshots.mjs"
+  },
+  "license": "MIT",
+  "devDependencies": {
+    "acorn": "^8.19.0",
+    "css-tree": "^3.2.1",
+    "playwright": "^1.65.1"
+  }
+}
