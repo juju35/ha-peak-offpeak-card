@@ -233,10 +233,10 @@ test("a failed refresh keeps the figures already read", async () => {
   assert.match(text(card), /saves you €78 a year/);
 });
 
-test("off-peak at night: moon, lit windows, the next peak price", async () => {
+test("off-peak at night: moon and stars, the next peak price", async () => {
   const { card } = await newCard(CONFIG, { now: NIGHT, overrides: offPeak });
   assert.match(html(card), /<svg class="scene c-hc p-hc st-gain"/);
-  assert.match(html(card), /class="night"/);
+  assert.match(html(card), /class="star s1"/, "the stars twinkle around the moon");
   assert.match(text(card), /Then Peak hours €0\.2081\/kWh from 6:00 AM/);
 });
 
@@ -391,27 +391,24 @@ test("no rewrite under a press: drawn after its release, and at once by its clic
   assert.equal(card._pressing, false);
 });
 
-test("the illustrated header: the scene in the banner, night with a dark theme, unique ids per card", async () => {
-  const { tc: mod, card } = await newCard();
+test("the illustrated header: the scene in the banner, night with a dark theme, no id to share between two cards", async () => {
+  const { card } = await newCard();
   const h = html(card);
-  assert.match(h, /<div class="banner">/);
+  assert.match(h, /<div class="banner b-h[cp]">/);
   assert.match(h, /class="po-ground"/);
   assert.match(h, /class="type-icon c-hp st-gain"/, "icon in the period's color");
-  const other = new mod.PeakOffpeakCard();
-  other.setConfig(CONFIG);
-  other.hass = makeHass();
-  const ids = (x) => [...html(x).matchAll(/id="(po-[\w-]+)"/g)].map((m) => m[1]);
-  assert.ok(ids(card).length > 0);
-  assert.equal(ids(card).filter((id) => ids(other).includes(id)).length, 0, "no id shared between two cards");
+  const picture = h.match(/<svg class="scene[\s\S]*?<\/svg>/)[0];
+  assert.doesNotMatch(picture, / id="|url\(#/);
+  assert.match(picture, /class="flow beads"/, "the current runs along the line");
   const { card: night } = await newCard(CONFIG, { hass: { themes: { darkMode: true } } });
-  assert.match(html(night), /<div class="banner night">/);
+  assert.match(html(night), /<div class="banner b-h[cp] night">/);
   const { card: day } = await newCard({ ...CONFIG, illustration_theme: "day" }, { hass: { themes: { darkMode: true } } });
-  assert.match(html(day), /<div class="banner">/);
+  assert.match(html(day), /<div class="banner b-h[cp]">/);
   const { card: classic } = await newCard({ ...CONFIG, illustration: false });
   assert.doesNotMatch(html(classic), /class="banner/);
   assert.match(html(classic), /<div class="header">/);
   const { card: mini } = await newCard(CONFIG, { mini: true });
-  assert.match(html(mini), /class="banner zoomable"/);
+  assert.match(html(mini), /class="banner b-h[cp] zoomable"/);
 });
 
 test("charter: no filled button, tiles with a 10 px radius", async () => {

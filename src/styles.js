@@ -148,169 +148,123 @@ export const MINI_STYLE = `
   }
 `;
 
-// The banner's picture, the pylon and the house of the ha-* energy cards (white and steel bodies, a glow on the floor in
-// the color of the period): a pylon feeds a house. At peak hours a sun turns its rays above it and the current runs
-// fast along the line; off-peak a moon glows among twinkling stars, the windows light up and the current slows down.
-// The roof takes the color of the period. When the plan costs more than Base, a warning badge flashes on the roof at
-// peak hours. Every animation loops in 2.4 s (the rays turn by one ray), so the README GIFs loop seamlessly.
-// prefers-reduced-motion keeps it still.
-export const SUN_RAYS = Array.from({ length: 12 }, (_, i) => {
-  const a = (i * Math.PI) / 6;
-  const pt = (r, da) => `${(r * Math.cos(a + da)).toFixed(2)} ${(r * Math.sin(a + da)).toFixed(2)}`;
-  return `M${pt(8.5, -0.14)}L${pt(12.5, 0)}L${pt(8.5, 0.14)}Z`;
-}).join("");
+// The banner's picture, 230 × 80 (x 200 to 430), fading in after the text: a street with a building fed by a line and a
+// big clock whose ring shows the two periods, orange at peak hours and teal off-peak, the current one thicker. At peak
+// hours the sun shines, the windows are lit and the current runs fast along the line; off-peak the moon glows among
+// twinkling stars, one window stays lit and the current slows down. When the plan costs more than Base, a warning badge
+// flashes on the clock at peak hours. Every animation loops in 2.4 s, so the README GIFs loop seamlessly.
+// prefers-reduced-motion keeps it still. No ids, so that two cards on a page never share one.
 export const SPARKLE = (x, y, r) =>
   `M${x} ${y - r}Q${x} ${y} ${x + r} ${y}Q${x} ${y} ${x} ${y + r}Q${x} ${y} ${x - r} ${y}Q${x} ${y} ${x} ${y - r}Z`;
-export const WIRE = "M43.5 38.5Q60 64 75.5 68";
-// In the banner (`banner`), the picture is framed down to the pylon's feet and widened to the left, where the line
-// comes in from afar and carries the current too. `uid` keeps the ids of each card's gradients apart on a page with
-// several cards.
-export const LEAD = "M16.5 40.5Q-16 44 -58 74";
-export const sceneSvg = (period, status, uid = "0", banner = false) =>
-  (
-    `<svg class="scene c-${period} p-${period} st-${status}" viewBox="${banner ? "-60 -1 180 91" : "0 0 120 100"}" aria-hidden="true"><defs>` +
-  '<radialGradient id="po-floor" cx=".5" cy=".5" r=".5"><stop offset="0" class="floor-stop" stop-opacity=".45"/><stop offset="1" class="floor-stop" stop-opacity="0"/></radialGradient>' +
-  '<linearGradient id="po-steel" gradientUnits="userSpaceOnUse" x1="18" y1="0" x2="42" y2="0"><stop offset="0" stop-color="#8d98a5"/><stop offset=".45" stop-color="#c9d0d8"/><stop offset="1" stop-color="#7d8894"/></linearGradient>' +
-  '<linearGradient id="po-front" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffffff"/><stop offset="1" stop-color="#dfe4ea"/></linearGradient>' +
-  '<linearGradient id="po-side" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#d3d9e0"/><stop offset="1" stop-color="#c3cad2"/></linearGradient>' +
-  '<linearGradient id="po-sheen" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#fff" stop-opacity=".45"/><stop offset=".55" stop-color="#fff" stop-opacity="0"/><stop offset="1" stop-color="#000" stop-opacity=".2"/></linearGradient>' +
-  '<linearGradient id="po-glass" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#4a5562"/><stop offset="1" stop-color="#2b333d"/></linearGradient>' +
-  '<radialGradient id="po-sun"><stop offset="0" stop-color="#fff3b0"/><stop offset=".55" stop-color="#ffc83d"/><stop offset="1" stop-color="#ff9f1a"/></radialGradient>' +
-  '<radialGradient id="po-halo"><stop class="halo-stop" offset="0" stop-opacity=".5"/><stop class="halo-stop" offset="1" stop-opacity="0"/></radialGradient>' +
-  '<mask id="po-crescent"><circle cx="97" cy="17" r="7.5" fill="#fff"/><circle cx="101" cy="13.8" r="6.6" fill="#000"/></mask>' +
-  '<filter id="po-blur" x="-20%" y="-20%" width="140%" height="140%"><feGaussianBlur stdDeviation="1.3"/></filter>' +
-  "</defs>" +
-  '<ellipse class="floor" cx="62" cy="92" rx="57" ry="4.5" fill="url(#po-floor)"/>' +
-  (period === "hc"
-    ? '<g class="night"><circle class="halo" cx="97" cy="17" r="16" fill="url(#po-halo)"/>' +
-      '<g mask="url(#po-crescent)"><circle class="moon" cx="97" cy="17" r="7.5"/><circle class="crater" cx="93" cy="18" r="1.4"/><circle class="crater" cx="95.5" cy="22" r=".9"/></g>' +
-      `<path class="star s1" d="${SPARKLE(74, 10, 2.4)}"/><path class="star s2" d="${SPARKLE(84, 26, 1.7)}"/><path class="star s3" d="${SPARKLE(112, 30, 1.9)}"/></g>`
-    : '<g class="day"><circle class="halo" cx="97" cy="17" r="18" fill="url(#po-halo)"/>' +
-      `<g transform="translate(97 17)"><path class="rays" d="${SUN_RAYS}"/><circle r="6.8" fill="url(#po-sun)"/></g></g>`) +
-  // The pylon: steel lattice, cross arms, dark glass insulators, feet.
-  '<g class="pylon" stroke="url(#po-steel)"><path class="legs" d="M30 25L21.5 88M30 25L38.5 88"/>' +
-  '<path class="lattice" d="M23.2 76H36.8M24.6 64H35.4M26 53H34M27.2 44H32.8M23.2 76L35.4 64M36.8 76L24.6 64M24.6 64L34 53M35.4 64L26 53M26 53L32.8 44M34 53L27.2 44"/>' +
-  '<path class="arms" d="M16.5 37H43.5M28 37L30 31.5L32 37M19.5 47H40.5"/></g>' +
-  '<g class="insulators" fill="url(#po-glass)"><rect x="15.6" y="37.4" width="1.8" height="3.2" rx=".9"/><rect x="42.6" y="37.4" width="1.8" height="3.2" rx=".9"/>' +
-  '<rect x="18.6" y="47.4" width="1.8" height="3" rx=".9"/><rect x="39.6" y="47.4" width="1.8" height="3" rx=".9"/></g>' +
-  '<rect class="foot" x="18.5" y="87" width="6" height="3" rx="1"/><rect class="foot" x="35.5" y="87" width="6" height="3" rx="1"/>' +
-  // The line and the current.
-  (banner
-      ? `<path class="wire" d="${LEAD}"/><path class="flow glow" d="${LEAD}" filter="url(#po-blur)"/><path class="flow beads" d="${LEAD}"/>`
-      : '<path class="wire" d="M16.5 40.5Q10 52 2 54"/>') +
-  `<path class="wire" d="${WIRE}"/><path class="flow glow" d="${WIRE}" filter="url(#po-blur)"/><path class="flow beads" d="${WIRE}"/>` +
-  // The house: a lit front, a shaded side, a roof in the color of the day, dark glass windows that light up at night.
-  '<g class="house">' +
-  '<rect class="chimney" fill="url(#po-side)" x="105.5" y="48.5" width="5" height="9" rx=".6"/><rect class="chimney-cap" x="104.8" y="47.5" width="6.4" height="2" rx=".6"/>' +
-  '<path class="side" d="M96 64H113V88H96Z" fill="url(#po-side)"/>' +
-  '<path class="roof" d="M85 50.5H103.5L117 65H98.5Z"/><path class="sheen" d="M85 50.5H103.5L117 65H98.5Z" fill="url(#po-sheen)"/>' +
-  '<path class="roof-tiles" d="M88.4 54.2H107M91.8 57.8H110.4M95.2 61.4H113.7"/>' +
-  '<path class="front" d="M74.5 65L85 54L95.5 65V88H74.5Z" fill="url(#po-front)"/>' +
-  '<path class="roof-edge" d="M72 66.5L85 50.5L98.5 65"/>' +
-  '<circle fill="url(#po-glass)" class="glass attic" cx="85" cy="62" r="2.2"/>' +
-  '<path class="door" d="M81 88V79.5a4 4 0 0 1 8 0V88Z"/><circle class="knob" cx="87.3" cy="84" r=".55"/>' +
-  '<rect fill="url(#po-glass)" class="glass w1" x="99" y="69.5" width="5.5" height="7" rx=".9"/><rect fill="url(#po-glass)" class="glass w2" x="106.5" y="69.5" width="5" height="7" rx=".9"/>' +
-  '<path class="mullion" d="M101.75 69.5V76.5M99 73H104.5M109 69.5V76.5M106.5 73H111.5"/>' +
-  '<rect class="meter" x="77" y="72" width="3.4" height="5" rx=".7"/><circle class="led" cx="78.7" cy="73.6" r=".55"/>' +
-  '<rect class="plinth" x="73.5" y="87" width="40.5" height="2.4" rx="1"/>' +
-  '<path class="hook" d="M74.5 68H76.5"/><circle class="hook-cap" fill="url(#po-glass)" cx="75.6" cy="68" r=".9"/>' +
-  "</g>" +
-  '<g class="warn"><circle class="warn-ring" cx="101" cy="41" r="6.5"/><circle class="warn-dot" cx="101" cy="41" r="6"/>' +
-  '<path class="warn-bolt" d="M102 36.6L98.6 41.8H101L100 45.4L103.4 40.2H101Z"/></g>' +
-  "</svg>"
-  ).replace(/#po-(floor|steel|front|side|sheen|glass|sun|halo|crescent|blur)\b|id="po-(floor|steel|front|side|sheen|glass|sun|halo|crescent|blur)\b/g, (m) => `${m}-${uid}`);
+export const WIRE = "M196 30Q236 46 276 27";
+export const sceneSvg = (period, status, night) => {
+  const k = (day, dark) => (night ? dark : day);
+  const hc = period === "hc";
+  const off = k("#e3eef6", "#33425f");
+  const lit = hc ? off : "#ffd257";
+  const tower = (x, y, w) =>
+    `<rect x="${x}" y="${y}" width="${w}" height="${80 - y}" fill="${k(hc ? "#a9b4d6" : "#e9b893", "#2b3a55")}"/>${[5, 13, 21, 29]
+      .filter((r) => y + r < 77)
+      .map((r) => `<path d="M${x + 4} ${y + r}h3.500v4h-3.500zM${x + w - 8} ${y + r}h3.500v4h-3.500z" fill="${k("#fff1df", r % 16 === 5 ? "#ffd86b" : "#42557a")}"/>`)
+      .join("")}`;
+  const ticks = Array.from({ length: 12 }, (_, i) => `<path d="M382 24.500v2.5" stroke="#8b98a8" stroke-width="1.2" transform="rotate(${i * 30} 382 42)"/>`).join("");
+  return `<svg class="scene c-${period} p-${period} st-${status}" viewBox="200 0 230 80" preserveAspectRatio="xMaxYMax slice" aria-hidden="true" focusable="false">
+    ${
+      hc
+        ? `<g class="halo"><circle cx="348" cy="15" r="13" fill="#dfe8ff" opacity=".2"/></g><g transform="translate(-58 1)"><circle cx="406" cy="14" r="6" fill="#f1ecd2"/><g fill="#d6cfae" opacity=".8"><circle cx="404" cy="12.5" r="1.44"/><circle cx="408.2" cy="15.4" r="1.8"/><circle cx="405.4" cy="17.4" r="0.9"/></g></g><path class="star s1" d="${SPARKLE(420, 12, 3)}"/><path class="star s2" d="${SPARKLE(262, 12, 2.2)}"/><path class="star s3" d="${SPARKLE(236, 30, 2.4)}"/>`
+        : '<g class="halo"><circle cx="348" cy="15" r="18" fill="#ffc83d" opacity=".3"/></g><circle cx="348" cy="15" r="7" fill="#ffb400"/>'
+    }
+    <g transform="translate(240 18) scale(0.65)"><g fill="${k("#ffead0", "#485c7e")}"><circle cx="-17" cy="0" r="7.5"/><circle cx="-8" cy="-7" r="9.5"/><circle cx="5" cy="-10" r="12"/><circle cx="17" cy="-3" r="9"/><circle cx="25" cy="2" r="5.6"/><rect x="-25" y="-2" width="56" height="9.6" rx="4.8"/></g><path d="M-15 -6a9 9 0 0 1 9 -7M-1 -17a11 11 0 0 1 9 -2.4" stroke="#fff" stroke-width="1.6" stroke-linecap="round" fill="none" opacity="0.22"/><path d="M-7 3a7 7 0 0 1 9 -5M9 4a8 8 0 0 1 9 -6" stroke="${k("#f3bf92", "#2c3c5b")}" stroke-width="1.5" stroke-linecap="round" fill="none" opacity=".75"/></g>
+    ${tower(214, 54, 20)}${tower(236, 46, 18)}${tower(404, 50, 26)}
+    <path d="${WIRE}" fill="none" stroke="${k("#7b8794", "#6f7f92")}" stroke-width="1.3"/><path class="flow glow" d="${WIRE}"/><path class="flow beads" d="${WIRE}"/>
+    <g transform="translate(-62 0)"><rect x="338" y="18" width="58" height="62" fill="${k("#db8a64", "#5c403c")}"/>
+      <rect x="335" y="14" width="64" height="5" fill="${k("#a8563a", "#3a2a28")}" rx="1"/>
+      <rect x="344" y="24" width="11" height="9" fill="${lit}" rx="0.6" stroke="#fff" stroke-width="1.4"/>
+      <path d="M349.5 24V33M344 28.5H355" stroke="#fff" stroke-width="0.9" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+      <rect x="361" y="24" width="11" height="9" fill="${k("#cfe6f5", "#2e3c57")}" rx="0.6" stroke="#fff" stroke-width="1.4"/>
+      <path d="M366.5 24V33M361 28.5H372" stroke="#fff" stroke-width="0.9" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+      <rect x="378" y="24" width="11" height="9" fill="${lit}" rx="0.6" stroke="#fff" stroke-width="1.4"/>
+      <path d="M383.5 24V33M378 28.5H389" stroke="#fff" stroke-width="0.9" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+      <rect x="344" y="38" width="11" height="9" fill="${k("#cfe6f5", "#2e3c57")}" rx="0.6" stroke="#fff" stroke-width="1.4"/>
+      <path d="M349.5 38V47M344 42.5H355" stroke="#fff" stroke-width="0.9" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+      <rect x="361" y="38" width="11" height="9" fill="${lit}" rx="0.6" stroke="#fff" stroke-width="1.4"/>
+      <path d="M366.5 38V47M361 42.5H372" stroke="#fff" stroke-width="0.9" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+      <rect x="378" y="38" width="11" height="9" fill="${k("#cfe6f5", "#2e3c57")}" rx="0.6" stroke="#fff" stroke-width="1.4"/>
+      <path d="M383.5 38V47M378 42.5H389" stroke="#fff" stroke-width="0.9" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+      <rect x="344" y="52" width="11" height="9" fill="${lit}" rx="0.6" stroke="#fff" stroke-width="1.4"/>
+      <path d="M349.5 52V61M344 56.5H355" stroke="#fff" stroke-width="0.9" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+      <rect x="361" y="52" width="11" height="9" fill="${k("#cfe6f5", "#2e3c57")}" rx="0.6" stroke="#fff" stroke-width="1.4"/>
+      <path d="M366.5 52V61M361 56.5H372" stroke="#fff" stroke-width="0.9" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+      <rect x="378" y="52" width="11" height="9" fill="${lit}" rx="0.6" stroke="#fff" stroke-width="1.4"/>
+      <path d="M383.5 52V61M378 56.5H389" stroke="#fff" stroke-width="0.9" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+      <rect x="360" y="66" width="14" height="14" fill="${k("#17806f", "#1f5f56")}" rx="1"/>
+      <path d="M367 66v14" stroke="#fff" stroke-width="0.7" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+      <path d="M355 65h24" stroke="${k("#a8563a", "#3a2a28")}" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+      ${hc ? '<rect x="361" y="24" width="11" height="9" fill="#ffd257" rx="0.6" stroke="#fff" stroke-width="1.6"/><path d="M366.5 24V33M361 28.5H372" stroke="#fff" stroke-width="1" fill="none" stroke-linecap="round" stroke-linejoin="round"/>' : ""}</g>
+    <rect x="379" y="69" width="6" height="11" fill="${k("#7b8794", "#59667a")}"/><rect x="373" y="77" width="18" height="3" fill="${k("#7b8794", "#59667a")}" rx="1"/>
+    <circle cx="382" cy="42" r="24" fill="${k("#fff", "#1b2d47")}" stroke="${hc ? "#f3c48f" : "#e8890c"}" stroke-width="${hc ? 5 : 7}"/>
+    <path d="M382 18A24 24 0 0 0 361.2 54" stroke="${hc ? "#17a08c" : "#8ccfc4"}" stroke-width="${hc ? 8 : 5}" fill="none"/>
+    ${ticks}
+    <path d="${hc ? "M382 42L370 48M382 42L373 32" : "M382 42V29M382 42L391 47"}" stroke="${k("#24384f", "#fff")}" stroke-width="2.4" fill="none" stroke-linecap="round"/>
+    <circle cx="382" cy="42" r="2" fill="${hc ? "#17a08c" : "#e8890c"}"/>
+    <g class="warn"><circle class="warn-ring" cx="404" cy="19" r="7.5"/><circle class="warn-dot" cx="404" cy="19" r="7"/>
+      <path class="warn-bolt" d="M405.2 13.800L401.2 20H404L402.8 24.200L406.8 18H404Z"/></g>
+  </svg>`;
+};
 
 export const SCENE_STYLE = `
-  .scene { width: 100%; height: 100%; display: block; overflow: visible; }
-  .scene .floor-stop { stop-color: var(--c); }
-  .scene.p-hc .floor-stop { stop-color: #ffc83d; }
-  .scene .halo-stop { stop-color: #ffc83d; } .scene.p-hc .halo-stop { stop-color: #ffd54f; }
   .scene .halo { transform-box: fill-box; transform-origin: center; animation: po-breathe 2.4s ease-in-out infinite; }
-  .scene .rays { fill: #ffb300; transform-box: fill-box; transform-origin: center; animation: po-spin 28.8s linear infinite; }
-  .scene .moon { fill: #ffe7a3; } .scene .crater { fill: #f2c94c; opacity: .6; }
-  .scene .star { fill: #ffd54f; transform-box: fill-box; transform-origin: center; animation: po-twinkle 2.4s ease-in-out infinite; }
+  .scene .star { fill: #ffb300; transform-box: fill-box; transform-origin: center; animation: po-twinkle 2.4s ease-in-out infinite; }
   .scene .star.s2 { animation-delay: -.8s; } .scene .star.s3 { animation-delay: -1.6s; }
-  .scene .pylon path { fill: none; stroke-linecap: round; stroke-linejoin: round; }
-  .scene .pylon .legs { stroke-width: 2; } .scene .pylon .lattice { stroke-width: .9; } .scene .pylon .arms { stroke-width: 1.6; }
-  .scene .foot { fill: #9aa5b1; }
-  .scene .wire { fill: none; stroke: #b6bfc9; stroke-width: 1.3; stroke-linecap: round; }
-  .scene .flow { fill: none; stroke-linecap: round; stroke-dasharray: 0 6; animation: po-flow 1.2s linear infinite; }
-  .scene .flow.beads { stroke: var(--po-flow); stroke-width: 2.3; }
-  .scene .flow.glow { stroke: var(--po-flow-glow, var(--po-flow)); stroke-width: 4.6; opacity: .5; }
-  .scene { --po-flow: var(--c); }
+  .scene .flow { fill: none; stroke: var(--c); stroke-linecap: round; stroke-dasharray: 0 6; animation: po-flow 1.2s linear infinite; }
+  .scene .flow.beads { stroke-width: 2.6; } .scene .flow.glow { stroke-width: 5; opacity: .3; }
   .scene.p-hp .flow { animation-duration: .6s; }
   .scene.p-hc .flow { animation-duration: 2.4s; }
-  .scene .front, .scene .side { stroke: #c3cad2; stroke-width: 1; stroke-linejoin: round; }
-  .scene .roof { fill: var(--disc); stroke: color-mix(in srgb, var(--c) 70%, #1f2937); stroke-width: 1; stroke-linejoin: round; }
-  .scene .roof-edge { fill: none; stroke: color-mix(in srgb, var(--c) 70%, #1f2937); stroke-width: 2.2; stroke-linecap: round; stroke-linejoin: round; }
-  .scene .roof-tiles { fill: none; stroke: #000; stroke-width: .5; opacity: .12; }
-  .scene .chimney { stroke: #c3cad2; stroke-width: .8; } .scene .chimney-cap { fill: #9aa5b1; }
-  .scene .mullion { stroke: #c3cad2; stroke-width: .6; }
-  .scene .door { fill: #9aa5b1; } .scene .knob { fill: #e8edf2; }
-  .scene .meter { fill: #c9e265; stroke: #8fa53b; stroke-width: .5; } .scene .led { fill: var(--po-ok); }
-  .scene .plinth { fill: #9aa5b1; }
-  .scene .hook { stroke: #9aa5b1; stroke-width: 1; stroke-linecap: round; }
-  .scene.p-hc .glass:not(.hook-cap) { fill: #ffd54f; animation: po-glow 2.4s ease-in-out infinite; }
-  .scene.p-hc .glass.w2 { animation-delay: -1.2s; }
   .scene .warn { display: none; }
   .scene.st-loss.p-hp .warn { display: inline; }
-  .scene .warn-dot { fill: var(--po-loss); stroke: var(--card-background-color, #fff); stroke-width: 1; }
+  .scene .warn-dot { fill: var(--po-loss); stroke: #fff; stroke-width: 1.2; }
   .scene .warn-bolt { fill: #fff; }
   .scene .warn-ring { fill: none; stroke: var(--po-loss); stroke-width: 1.2; transform-box: fill-box; transform-origin: center; animation: po-ping 1.2s ease-out infinite; }
-  .scene .warn-dot, .scene .warn-bolt { transform-box: view-box; transform-origin: 101px 41px; animation: po-alert 1.2s ease-in-out infinite; }
+  .scene .warn-dot, .scene .warn-bolt { transform-box: view-box; transform-origin: 204px 19px; animation: po-alert 1.2s ease-in-out infinite; }
   @keyframes po-flow { to { stroke-dashoffset: -12; } }
-  @keyframes po-glow { 0%, 100% { opacity: .7; } 50% { opacity: 1; } }
   @keyframes po-alert { 0%, 100% { transform: scale(1); } 50% { transform: scale(.86); } }
   @keyframes po-ping { from { transform: scale(1); opacity: .8; } to { transform: scale(1.5); opacity: 0; } }
   @keyframes po-breathe { 0%, 100% { transform: scale(1); opacity: 1; } 50% { transform: scale(.85); opacity: .65; } }
   @keyframes po-twinkle { 0%, 100% { opacity: .35; transform: scale(.6); } 50% { opacity: 1; transform: scale(1.1); } }
 `;
 
-// The illustrated header: the sky (day, or night with a dark theme), a hill, the pylon feeding the house on the right,
-// and a 10 px strip of lawn under the whole banner, edge to edge. The text sits on the sky at the left, over the far
-// end of the line. The icon's color always tells the status: the color of the current period.
-export const SKY_STARS = [
-  [18, 10],
-  [64, 22],
-  [118, 8],
-  [150, 30],
-  [176, 14],
-  [212, 26],
-  [238, 6],
-  [262, 34],
-  [290, 12],
-  [312, 28],
-];
-export const CLOUD = (x, y, k) =>
-  `<g transform="translate(${x} ${y}) scale(${k})"><path class="po-cloud" d="M-14 4C-17 4-18 0-14.5-1-14-5-8-6-6-3-4-8 4-8 5-2 9-3 12 0 10 4Z"/></g>`;
-export const skySvg = () =>
-  '<svg class="po-sky" viewBox="0 0 320 80" preserveAspectRatio="xMaxYMax meet" aria-hidden="true">' +
-  `<g class="po-stars">${SKY_STARS.map(([x, y], i) => `<circle class="po-star${i % 3 ? "" : " tw"}" cx="${x}" cy="${y}" r=".7"/>`).join("")}</g>` +
-  `<g class="po-clouds">${CLOUD(150, 22, 1)}${CLOUD(214, 34, 0.75)}${CLOUD(120, 46, 0.6)}</g>` +
-  '<path class="po-hill far" d="M96 80C150 68 196 62 250 64S300 70 320 68V80Z"/>' +
-  '<path class="po-hill" d="M150 80C200 74 250 72 320 73V80Z"/>' +
-  "</svg>";
 
+// The picture fades in right of the header's text, whatever its length and the card's width: --sf0 and --sf1 are where
+// the fade starts and ends in the picture. `limit`: the share of the picture the text may cover at most.
+export const fitScene = (root, text, limit) => {
+  const banner = root?.querySelector?.(".banner");
+  const box = banner?.querySelector?.(".scene")?.getBoundingClientRect?.();
+  if (!box?.width || !banner.style?.setProperty) return;
+  let end = 0;
+  for (const n of banner.querySelectorAll(text)) {
+    const range = document.createRange();
+    range.selectNodeContents(n);
+    end = Math.max(end, Math.min(n.getBoundingClientRect().right, range.getBoundingClientRect().right));
+  }
+  const from = Math.round(Math.min(Math.max(end - box.left - 4, 0), box.width * limit));
+  banner.style.setProperty("--sf0", `${from}px`);
+  banner.style.setProperty("--sf1", `${from + Math.round(box.width * 0.15)}px`);
+};
+
+// The illustrated header: the sky (warm at peak hours, cooler off-peak, or night with a dark theme) over a 10 px strip of
+// road under the whole banner, edge to edge. The text sits on the sky at the left. The icon's color always tells the
+// status: the color of the current period.
 export const BANNER_STYLE = `
   .banner { position: relative; overflow: hidden; height: var(--po-banner-h, 90px); color: #10283f;
-            background: linear-gradient(90deg, #f1f8ff 0%, #e2f1fd 34%, #b9def8 70%, #9fd0f3 100%); }
-  .banner.night { color: #fff; background: linear-gradient(90deg, #1b2f52 0%, #15284a 36%, #0f1f3d 72%, #0a1830 100%); }
-  .po-sky { position: absolute; left: 0; top: 0; width: 100%; height: calc(100% - var(--po-ground-h, 10px)); }
-  .po-stars { display: none; } .night .po-stars { display: inline; } .night .po-clouds { display: none; }
-  .po-star { fill: #fff; opacity: .8; } .po-star.tw { animation: po-twinkle-sky 3.2s ease-in-out infinite alternate; }
-  .po-cloud { fill: #fff; opacity: .9; animation: po-drift 4.8s ease-in-out infinite alternate; }
-  .po-hill { fill: #a7d39f; } .po-hill.far { fill: #c6e4bd; }
-  .night .po-hill { fill: #1d3a4a; } .night .po-hill.far { fill: #1a3150; }
-  /* The lawn: a 10 px strip under the whole banner; the glow of the period's color under the house spills over it. */
-  .po-ground { position: absolute; left: 0; right: 0; bottom: 0; height: var(--po-ground-h, 10px);
-               background: repeating-linear-gradient(90deg, #5aa83d 0 22px, #6cbb4c 22px 44px); }
-  .night .po-ground { background: repeating-linear-gradient(90deg, #1f4a2a 0 22px, #245433 22px 44px); }
-  /* The picture (viewBox 180 × 91, the pylon's feet at its bottom) stands on the strip. */
-  .po-art { position: absolute; right: 6px; bottom: var(--po-ground-h, 10px); height: calc(var(--po-banner-h, 90px) - var(--po-ground-h, 10px) - 2px);
-            aspect-ratio: 180 / 91; width: calc((var(--po-banner-h, 90px) - var(--po-ground-h, 10px) - 2px) * 180 / 91); }
-  .banner .scene .wire { stroke: #9aa7b4; }
-  .night .scene .wire { stroke: #6f7f92; }
-  .night .scene .house { filter: brightness(.92); }
+            background: linear-gradient(#fff0de, #f7c79a); }
+  .banner.b-hc { background: linear-gradient(#e4eaf8, #b7c3e2); }
+  .banner.night { color: #fff; background: linear-gradient(#14233f, #294468); }
+  /* The road: a 10 px strip under the whole banner. */
+  .po-ground { position: absolute; left: 0; right: 0; bottom: 0; height: var(--po-ground-h, 10px); background: linear-gradient(#737d8b, #737d8b) 0 0 / 100% 1px no-repeat, repeating-linear-gradient(90deg, rgba(255,255,255,.85) 0 11px, transparent 11px 20px) 0 5px / 100% 1.6px no-repeat, #8a93a0; }
+  .night .po-ground { background: linear-gradient(#566072, #566072) 0 0 / 100% 1px no-repeat, repeating-linear-gradient(90deg, rgba(255,255,255,.4) 0 11px, transparent 11px 20px) 0 5px / 100% 1.6px no-repeat, #3b4351; }
+  /* The picture fades in after the text; --k is its scale. */
+  .banner .scene { position: absolute; right: 0; bottom: var(--po-ground-h, 10px); width: calc(230px * var(--k, 1)); height: calc(80px * var(--k, 1)); overflow: hidden;
+            -webkit-mask-image: linear-gradient(90deg, transparent var(--sf0, 0px), #000 var(--sf1, 34px), #000 calc(100% - var(--sf2, 0px)), transparent); mask-image: linear-gradient(90deg, transparent var(--sf0, 0px), #000 var(--sf1, 34px), #000 calc(100% - var(--sf2, 0px)), transparent); }
   .htext { position: absolute; z-index: 1; left: 12px; top: 0; bottom: var(--po-ground-h, 10px); right: var(--po-text-right, 104px);
            display: flex; align-items: center; gap: 10px; min-width: 0; }
   .htext .titles { flex: 1 1 auto; min-width: 0; gap: 1px; justify-content: center; }
@@ -330,15 +284,14 @@ export const BANNER_STYLE = `
                   line-height: 16px; background: color-mix(in srgb, var(--c) 18%, rgba(255,255,255,.78)); color: color-mix(in srgb, var(--c) 45%, #0d2a45); }
   .banner.night .chip { background: color-mix(in srgb, var(--c) 30%, rgba(8,18,38,.55)); color: color-mix(in srgb, var(--c) 35%, #ffffff); }
   .banner .chip .dot { width: 7px; height: 7px; border-radius: 50%; flex: none; background: var(--disc); box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--c) 60%, transparent); }
-  .banner.zoomable { --po-text-right: 128px; } .banner.zoomable .po-art { right: 30px; }
+  .banner.zoomable { --po-text-right: 128px; } .banner.zoomable .scene { right: 28px; --sf2: 14px; }
   .banner .zoom { position: absolute; z-index: 2; top: 5px; right: 5px; margin: 0; color: #33506b; background: rgba(255,255,255,.55);
                   box-shadow: inset 0 0 0 1px rgba(255,255,255,.7); backdrop-filter: blur(4px); }
   .banner .zoom:hover { background: rgba(255,255,255,.75); color: #33506b; }
   .banner.night .zoom { color: #ffffff; background: rgba(255,255,255,.12); box-shadow: inset 0 0 0 1px rgba(255,255,255,.2); }
   .banner.night .zoom:hover { background: rgba(255,255,255,.22); color: #ffffff; }
-  @keyframes po-drift { to { transform: translateX(4px); } }
-  @keyframes po-twinkle-sky { from { opacity: .3; } to { opacity: 1; } }
+  @container po-card (max-width: 340px) { .banner { --k: .75; } }
   /* Narrow card: no room for the picture beside the text, the sky alone stays. */
-  @container po-card (max-width: 250px) { .po-art { display: none; } .htext { right: 36px; } }
-  @media (prefers-reduced-motion: reduce) { .po-cloud, .po-star, .banner .type-icon, .banner .scene * { animation: none !important; } }
+  @container po-card (max-width: 250px) { .banner .scene { display: none; } .htext { right: 36px; } }
+  @media (prefers-reduced-motion: reduce) { .banner .type-icon, .banner .scene * { animation: none !important; } }
 `;

@@ -32,7 +32,7 @@ The cards show the current period on a 24 h dial with its price and a countdown,
 - **Current period** on a **24 h dial**: the off-peak arcs over the peak ring (several ranges and seasonal off-peak hours supported), a hand at the current time and the time left until the next change, with the current price per kWh and the price of the next period
 - **Profitability against Base**, over the last 12 months (fewer the first year): a verdict (*saves you … a year* / *Base would cost you … less a year* / *about the same*), the **off-peak share** against the **break-even share** on a gauge (subscriptions included), the actual savings or extra cost, the **yearly forecast**, the cost of both plans and the savings of each of the last 12 months
 - **Optimization**: the off-peak share to reach and the kWh a year to move from peak to off-peak hours to break even (or your margin past it), a **simulation** slider (+5 to +30 points of consumption off-peak → savings a year), and, with per-appliance energy sensors, the **appliances that use the most at peak hours** with what shifting them would save a year
-- **Illustrated header** (90 px on both cards): the title on the sky, an animated pylon feeding a house and a strip of lawn underneath. The roof, the current and the glow take the color of the period, the sun shines at peak hours and the moon off-peak, and a warning flashes on the roof at peak hours when the plan costs more than Base (see [Animations](#animations)). The sky turns to night with Home Assistant's dark theme; `illustration_theme` forces day or night, `illustration: false` brings back the classic header
+- **Illustrated header** (90 px on both cards): the title on the sky, a street with a building fed by a line and a big clock whose ring shows the two periods, the current one thicker. The current takes the color of the period, the sun shines and the windows are lit at peak hours, the moon glows off-peak, and a warning flashes on the clock at peak hours when the plan costs more than Base (see [Animations](#animations)). The sky turns to night with Home Assistant's dark theme; `illustration_theme` forces day or night, `illustration: false` brings back the classic header
 - Header icon in the color of the period, and a status pill telling the current period
 - Collapsible sections (period, profitability, optimization): click a section title to fold or unfold it, a click elsewhere folds them back
 - Detail button on the mini card (top right): it switches the mini card to the full card's content and back; a click anywhere outside the card brings the compact view back
@@ -157,7 +157,7 @@ zoom: true
 | Option | Card | Default | Description |
 |---|---|---|---|
 | `title` | both | `Peak / Off-peak` (translated) | Card title |
-| `illustration` | both | `true` | Illustrated header (sky, pylon and house, lawn strip); `false` shows the classic header |
+| `illustration` | both | `true` | Illustrated header (sky, building and clock, strip of road); `false` shows the classic header |
 | `illustration_theme` | both | `auto` | Sky of the illustration: `auto` (follows the Home Assistant theme: night with a dark theme, day with a light theme), `day` or `night` |
 | `show_title` | both | `true` | Show the title in the header |
 | `show_subtitle` | both | `true` | Show the subtitle (current price) under the title |
@@ -192,13 +192,13 @@ Peak hours: the sun turns its rays, the current runs fast along the line and the
 |---|---|
 | <img src="https://raw.githubusercontent.com/juju35/ha-peak-offpeak-card/main/screenshots/peak.gif" alt="peak hours animation" width="400"> | <img src="https://raw.githubusercontent.com/juju35/ha-peak-offpeak-card/main/screenshots/peak-dark.gif" alt="peak hours animation dark" width="400"> |
 
-Off-peak hours at night: the moon glows among twinkling stars, the windows light up and the current slows down:
+Off-peak hours at night: the moon glows among twinkling stars, one window stays lit and the current slows down:
 
 | Dark | Light |
 |---|---|
 | <img src="https://raw.githubusercontent.com/juju35/ha-peak-offpeak-card/main/screenshots/off-peak.gif" alt="off-peak animation" width="400"> | <img src="https://raw.githubusercontent.com/juju35/ha-peak-offpeak-card/main/screenshots/off-peak-light.gif" alt="off-peak animation light" width="400"> |
 
-A plan that costs more than Base, at peak hours: a warning badge flashes on the roof and the icon pulses:
+A plan that costs more than Base, at peak hours: a warning badge flashes on the clock and the icon pulses:
 
 | Light | Dark |
 |---|---|

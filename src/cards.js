@@ -5,7 +5,7 @@ import { APPLIANCE_DAYS, DEFAULT_TZ, ICONS, SIM_DEFAULT, SIM_MAX, SIM_STEP, STAT
 import { esc, fmtDuration, fmtMoney, fmtNum, fmtTime, intlLocale, periodAt, periodOf, svgIcon, t, wall } from "./helpers.js";
 import { appliancePeak, consumption, dialArcs, monthsBack, pricesOf, profitability, rangesFor, simulate } from "./analysis.js";
 import { appliancesOf, readSrc, sourcesOf } from "./entity-discovery.js";
-import { BANNER_STYLE, BASE_STYLE, FULL_STYLE, MINI_STYLE, SCENE_STYLE, sceneSvg, skySvg } from "./styles.js";
+import { BANNER_STYLE, BASE_STYLE, FULL_STYLE, MINI_STYLE, SCENE_STYLE, fitScene, sceneSvg } from "./styles.js";
 import { rcMorph } from "./in-place-redraw.js";
 
 // Elements a click acts on, and how one is told from the others across renders (focus kept by keyboard users).
@@ -261,6 +261,7 @@ export class PeakOffpeakCard extends HTMLElement {
       });
       if (out) t.classList.add("pill-dot");
     }
+    fitScene(this.shadowRoot, ".htext :is(.name, .chip, .sub)", 0.55);
   }
 
   _watchPill() {
@@ -495,10 +496,10 @@ export class PeakOffpeakCard extends HTMLElement {
       // On the sky, the pill (a dot in the period's color and its name) follows the title on its row; on a narrow
       // card it drops under the subtitle, and on a very narrow one only its dot stays (the label in its title).
       const pill = `<span class="chip ${cls}${chipAttrs}" title="${esc(chipLabel)}" aria-label="${esc(chipLabel)}"><span class="dot"></span><span class="chip-text">${esc(chipLabel)}</span></span>`;
-      const night = isNight(this._hass, c) ? " night" : "";
+      const night = isNight(this._hass, c);
       const zoom = this._zoomButton();
       return `
-      <div class="banner${night}${zoom ? " zoomable" : ""}">${skySvg()}<div class="po-ground"></div><div class="po-art">${sceneSvg(m.period, this._status(m), this._uid, true)}</div>
+      <div class="banner b-${m.period}${night ? " night" : ""}${zoom ? " zoomable" : ""}">${sceneSvg(m.period, this._status(m), night)}<div class="po-ground"></div>
         <div class="htext">${icon}<div class="titles"><div class="trow">${name}${pill}</div>${subDiv}</div></div>
         ${zoom}
       </div>`;
