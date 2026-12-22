@@ -1,5 +1,12 @@
 # Changelog
 
+## 1.1.0 - 2026-12-22
+
+### Features
+- The illustrated header is redrawn as a street, day and night: a building fed by a line and a big clock whose ring shows the two periods, the current one thicker.
+- At peak hours the sun shines, the windows are lit and the current runs fast; off-peak the moon glows among the stars, one window stays lit and the current slows down. The warning badge flashes on the clock when the plan costs more than Base.
+- The picture fades in right of the text, whatever the length of the title and the width of the card.
+
 ## 1.0.0 - 2026-12-21
 
 ### Features
