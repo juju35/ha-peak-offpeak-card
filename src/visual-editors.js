@@ -6,6 +6,7 @@ import { lang, t } from "./helpers.js";
 
 export const DEFAULTS = {
   illustration: true,
+  animations: true,
   illustration_theme: "auto",
   show_title: true,
   show_subtitle: true,
@@ -23,7 +24,7 @@ export const GROUPS = { prices: PRICE_KEYS, subscriptions: SUB_KEYS };
 
 export class PeakOffpeakCardEditor extends HTMLElement {
   static get toggles() {
-    return ["illustration", "show_title", "show_subtitle", "show_period", "show_profitability", "show_coach"];
+    return ["illustration", "animations", "show_title", "show_subtitle", "show_period", "show_profitability", "show_coach"];
   }
 
   setConfig(config) {
@@ -128,6 +129,6 @@ export const cleanConfig = (value) => {
 // The full card's sections too: the detail button shows the full card's content with this same configuration.
 export class PeakOffpeakMiniCardEditor extends PeakOffpeakCardEditor {
   static get toggles() {
-    return ["illustration", "show_title", "show_subtitle", "zoom", "show_period", "show_profitability", "show_coach"];
+    return ["illustration", "animations", "show_title", "show_subtitle", "zoom", "show_period", "show_profitability", "show_coach"];
   }
 }

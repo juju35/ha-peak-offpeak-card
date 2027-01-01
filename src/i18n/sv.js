@@ -64,6 +64,7 @@ export default {
   currency: "Valuta",
   language: "Språk",
   lang_auto: "Automatiskt (Home Assistant)",
+  animations: "Animationer",
   illustration: "Animerad illustration",
   illustration_theme: "Illustrationens tema",
   theme_auto: "Automatiskt (följer temat)",

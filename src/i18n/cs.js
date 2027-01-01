@@ -64,6 +64,7 @@ export default {
   currency: "Měna",
   language: "Jazyk",
   lang_auto: "Automaticky (Home Assistant)",
+  animations: "Animace",
   illustration: "Animovaná ilustrace",
   illustration_theme: "Téma ilustrace",
   theme_auto: "Automaticky (podle motivu)",

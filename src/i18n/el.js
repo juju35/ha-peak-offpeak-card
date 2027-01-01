@@ -64,6 +64,7 @@ export default {
   currency: "Νόμισμα",
   language: "Γλώσσα",
   lang_auto: "Αυτόματα (Home Assistant)",
+  animations: "Κινούμενα σχέδια",
   illustration: "Κινούμενη εικονογράφηση",
   illustration_theme: "Θέμα εικονογράφησης",
   theme_auto: "Αυτόματο (ακολουθεί το θέμα)",

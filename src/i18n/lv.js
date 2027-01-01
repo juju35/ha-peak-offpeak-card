@@ -64,6 +64,7 @@ export default {
   currency: "Valūta",
   language: "Valoda",
   lang_auto: "Automātiski (Home Assistant)",
+  animations: "Animācijas",
   illustration: "Animēta ilustrācija",
   illustration_theme: "Ilustrācijas tēma",
   theme_auto: "Automātiski (seko tēmai)",

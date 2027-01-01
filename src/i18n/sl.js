@@ -64,6 +64,7 @@ export default {
   currency: "Valuta",
   language: "Jezik",
   lang_auto: "Samodejno (Home Assistant)",
+  animations: "Animacije",
   illustration: "Animirana ilustracija",
   illustration_theme: "Tema ilustracije",
   theme_auto: "Samodejno (sledi temi)",

@@ -64,6 +64,7 @@ export default {
   currency: "Валюта",
   language: "Мова",
   lang_auto: "Авто (Home Assistant)",
+  animations: "Анімації",
   illustration: "Анімована ілюстрація",
   illustration_theme: "Тема ілюстрації",
   theme_auto: "Автоматично (за темою)",

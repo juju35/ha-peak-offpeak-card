@@ -64,6 +64,7 @@ export default {
   currency: "Valuta",
   language: "Sprog",
   lang_auto: "Automatisk (Home Assistant)",
+  animations: "Animationer",
   illustration: "Animeret illustration",
   illustration_theme: "Illustrationens tema",
   theme_auto: "Automatisk (følger temaet)",
