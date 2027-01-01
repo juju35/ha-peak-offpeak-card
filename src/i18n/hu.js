@@ -64,6 +64,7 @@ export default {
   currency: "Pénznem",
   language: "Nyelv",
   lang_auto: "Automatikus (Home Assistant)",
+  animations: "Animációk",
   illustration: "Animált illusztráció",
   illustration_theme: "Illusztráció témája",
   theme_auto: "Automatikus (követi a témát)",
